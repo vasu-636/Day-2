@@ -1,0 +1,165 @@
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --border: #e5e5e5;
+  --text: #111111;
+  --subtext: #888888;
+  --track-on: #111111;
+  --track-off: #cccccc;
+  --thumb: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1e1e1e;
+  --border: #2a2a2a;
+  --text: #f1f1f1;
+  --subtext: #666666;
+  --track-on: #f1f1f1;
+  --track-off: #333333;
+  --thumb: #111111;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+.card {
+  width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.icon-wrap {
+  width: 40px;
+  height: 40px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  color: var(--text);
+}
+
+.title-group h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.title-group p {
+  font-size: 13px;
+  color: var(--subtext);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.row-sub {
+  font-size: 12px;
+  color: var(--subtext);
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.switch input {
+  opacity: 0;
+  position: absolute;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--track-off);
+}
+
+.switch input:checked ~ .track {
+  background: var(--track-on);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--thumb);
+  transition: transform 0.25s;
+}
+
+.switch input:checked ~ .thumb {
+  transform: translateX(20px);
+}
+
+.status-wrap {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.status-text {
+  font-size: 12px;
+  color: var(--subtext);
+}
+
+.status-text span {
+  color: var(--text);
+  font-weight: 500;
+}
